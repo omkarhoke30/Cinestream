@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Art - CineStream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Manrope:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .detail-hero {
+            background-position: center;
+        }
+
+        body {
+            background: #0b0b0b;
+            color: white;
+            font-family: Arial;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            scrollbar-width: none;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .season-section {
+            padding: 20px;
+            color: white;
+        }
+
+        .season-tabs {
+            margin-bottom: 15px;
+        }
+
+        .season-btn {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .season-btn.active {
+            background: cyan;
+            color: black;
+        }
+
+        /* Episodes */
+        .season-content {
+            display: none;
+        }
+
+        .season-content.active {
+            display: block;
+        }
+
+        .episode {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            background: #111;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .episode img {
+            width: 120px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-film"></i>
+                <span>CineStream</span>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search movies, shows..." class="search-input"
+                        data-testid="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <i class="fas fa-user-circle user-icon" data-testid="user-profile"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html" class="active" data-testid="nav-home">Home</a></li>
+                <li><a href="../movies.html" data-testid="nav-movies">Movies</a></li>
+                <li><a href="../tvshows.html" data-testid="nav-tvshows">TV Shows</a></li>
+                <li><a href="../about.html" data-testid="nav-about">About</a></li>
+                <li><a href="../contact.html" data-testid="nav-contact">Contact</a></li>
+            </ul>
+
+        </div>
+        <div class="navbar2">
+            <input type="checkbox" id="check">
+            <label for="check">
+                <svg class="btn " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z" />
+                </svg>
+                <svg class="cancel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M504.6 148.5C515.9 134.9 514.1 114.7 500.5 103.4C486.9 92.1 466.7 93.9 455.4 107.5L320 270L184.6 107.5C173.3 93.9 153.1 92.1 139.5 103.4C125.9 114.7 124.1 134.9 135.4 148.5L278.3 320L135.4 491.5C124.1 505.1 125.9 525.3 139.5 536.6C153.1 547.9 173.3 546.1 184.6 532.5L320 370L455.4 532.5C466.7 546.1 486.9 547.9 500.5 536.6C514.1 525.3 515.9 505.1 504.6 491.5L361.7 320L504.6 148.5z" />
+                </svg>
+            </label>
+            <div class="sidebar">
+                <header>MY MENU</header>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../movies.html">Movies</a></li>
+                    <li><a href="../tvshows.html">TV Shows</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../contact.html">Contact us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Movie Detail Hero -->
+    <section class="detail-hero" style="background-image: url('https://i.ytimg.com/vi/Ioo8dxo8J6I/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD2P6pxTAsXAIONYyiQ8C1ZNP79FA');"
+        data-testid="detail-hero">
+        <div class="detail-overlay"></div>
+        <div class="detail-content">
+            <h1 class="detail-title" data-testid="movie-title">Kabir Singh</h1>
+            <div class="detail-meta">
+                <div class="meta-item" data-testid="movie-rating">
+                    <i class="fas fa-star"></i>
+                    <span>8.5/10</span>
+                </div>
+                <div class="meta-item" data-testid="movie-year">
+                    <i class="fas fa-calendar"></i>
+                    <span>2024</span>
+                </div>
+                <div class="meta-item" data-testid="movie-duration">
+                    <i class="fas fa-clock"></i>
+                    <span>2h 15m</span>
+                </div>
+                <div class="meta-item" data-testid="movie-genre">
+                    <i class="fas fa-film"></i>
+                    <span>Romance, Drama</span>
+                </div>
+            </div>
+            <p class="detail-description" data-testid="movie-description">
+                A brilliant but self-destructive surgeon spirals into addiction and rage after losing the love of his
+                life,
+                leading to a turbulent journey of heartbreak, obsession, and redemption.
+            </p>
+            <div class="detail-buttons">
+                <a href="https://www.youtube.com/watch?v=v3hskPE35pA"> <button class="btn-primary"
+                        data-testid="play-btn">
+                        <i class="fas fa-play"></i> Watch Now
+                    </button>
+                </a>
+
+                <button class="btn-secondary" data-testid="watchlist-btn" data-title="Kabir Singh"
+                    data-image="https://wallpapercave.com/wp/wp5137431.jpg" data-rating="7.0" data-year="2019">
+
+                    <i class="fas fa-plus"></i>
+                    Add to Watchlist
+                </button>
+                <button class="btn-secondary" data-testid="share-btn">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="about">About</button>
+        <button class="tab-btn " data-tab="seasons">Seasons + Eposides</button>
+
+        <button class="tab-btn" data-tab="related-movies">Related movies</button>
+
+    </div>
+    <section>
+
+        <!-- Movie Information -->
+        <div class="tab-content active" id="about">
+            <section class="info-section">
+                <div class="info-grid">
+                    <div class="info-card" data-testid="cast-crew">
+                        <h2>Cast & Crew</h2>
+                        <ul class="info-list">
+                            <li>
+                                <span class="info-label">Director</span>
+                                <span class="info-value">James Anderson</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Writer</span>
+                                <span class="info-value">Sarah Mitchell</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Lead Actor</span>
+                                <span class="info-value">Michael Chen</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Lead Actress</span>
+                                <span class="info-value">Emma Rodriguez</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Music</span>
+                                <span class="info-value">Hans Zimmerman</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="info-card" data-testid="movie-details">
+                        <h2>Details</h2>
+                        <ul class="info-list">
+                            <li>
+                                <span class="info-label">Release Date</span>
+                                <span class="info-value">March 15, 2024</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Language</span>
+                                <span class="info-value">English</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Country</span>
+                                <span class="info-value">USA</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Budget</span>
+                                <span class="info-value">$50M</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Box Office</span>
+                                <span class="info-value">$250M</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card" data-testid="plot">
+                    <h2>Plot Summary</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        In the heart of a bustling metropolis, a young artist struggles to find their voice in a world
+                        that often misunderstands true creativity. Through breathtaking visuals and powerful
+                        performances, this film takes viewers on an emotional journey exploring themes of identity,
+                        passion, and the transformative power of art. As our protagonist faces rejection, doubt, and
+                        societal pressure, they must decide whether to conform or to follow their unique artistic
+                        vision, regardless of the consequences. A visually stunning masterpiece that challenges
+                        conventional storytelling and celebrates the human spirit.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- seasons + eposides  -->
+        <div class="tab-content" id="seasons">
+
+            <section class="season-section">
+
+                <h2>Scenes</h2>
+
+                <!-- Season Buttons -->
+                <div class="season-tabs">
+                    <button class="season-btn active" data-season="s1">Phase 1</button>
+                    <button class="season-btn" data-season="s2">Phase 2</button>
+                    <button class="season-btn" data-season="s3">Phase 3</button>
+                </div>
+
+                <!-- Phase 1 -->
+                <div class="season-content active" id="s1">
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/AnRmQtPB-bM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB3dTCOKlGr2kF4B2RyJnWDF85Vvw">
+                        </a>
+                        <div>
+                            <h4>Scene 1: Kabir’s Introduction</h4>
+                            <p>3 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/zEX0nU8rvAw/hqdefault.jpg">
+                        </a>
+                        <div>
+                            <h4>Scene 2: College Life Begins</h4>
+                            <p>4 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://s2.dmcdn.net/v/SNjt71g3a_OpwLaAX/x480">
+                        </a>
+                        <div>
+                            <h4>Scene 3: First Encounter</h4>
+                            <p>5 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/MGjzyj0XTu4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDpvxV1npzvVOiIDeWT7sZSPSE9WQ">
+                        </a>
+                        <div>
+                            <h4>Scene 4: Love Ignites</h4>
+                            <p>6 min clip</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="season-content" id="s2">
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/yL_PelW2M20/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAPjWq7qXmNW5VMfqgzFCcpQzKN1g">
+                        </a>
+                        <div>
+                            <h4>Scene 1: Separation Begins</h4>
+                            <p>5 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz1SSJoeA75Yagkn0UcPp9imXMQDgqTxyW-Q&s">
+                        </a>
+                        <div>
+                            <h4>Scene 2: Broken Heart</h4>
+                            <p>4 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/OPUz2dV0xaM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAC8CjB8lu5MRfwqcPMyqvnEmi0Pg">
+                        </a>
+                        <div>
+                            <h4>Scene 3: Descent into Addiction</h4>
+                            <p>6 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/RHPgKSR3Zk4/sddefault.jpg">
+                        </a>
+                        <div>
+                            <h4>Scene 4: Anger and Isolation</h4>
+                            <p>5 min clip</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="season-content" id="s3">
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/dmteu-qBJ6c/hqdefault.jpg">
+                        </a>
+                        <div>
+                            <h4>Scene 1: Self-Realization</h4>
+                            <p>5 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/WSZ99ouatq8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAGOto2qKZ_aaqKgsjAUkCYVxxVtA">
+                        </a>
+                        <div>
+                            <h4>Scene 2: Search for Redemption</h4>
+                            <p>6 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/BUWmWByAJuI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDCkQ03mtRsyWdAh2oDLQSuKoBxEg">
+                        </a>
+                        <div>
+                            <h4>Scene 3: Emotional Collapse</h4>
+                            <p>7 min clip</p>
+                        </div>
+                    </div>
+
+                    <div class="episode">
+                        <a href="https://www.youtube.com/watch?v=v3hskPE35pA">
+                            <img src="https://i.ytimg.com/vi/OsMWdOIPZsw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAqBb6bE5QE25atEMyOFqpDq6uugA">
+                        </a>
+                        <div>
+                            <h4>Scene 4: Final Closure</h4>
+                            <p>8 min clip</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Related Movies -->
+        <div class="tab-content" id="related-movies">
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title" data-testid="related-title">More Like This</h2>
+                    <a href="../movies.html" class="view-all" data-testid="view-all-movies">View All <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="movie-grid" data-testid="related-movies">
+                    <a href="movie-2.html" class="movie-card">
+                        <img src="../images/coco.jpg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Shadow Silhouette</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 7.9</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-3.html" class="movie-card">
+                        <img src="../images/movie2.jpg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Monster Legends</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.2</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-4.html" class="movie-card">
+                        <img src="../images/croods.jpg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Epic Battle</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 9.1</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-5.html" class="movie-card">
+                        <img src="../images/your-name.jpg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Sci-Fi Odyssey</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.7</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-6.html" class="movie-card">
+                        <img src="../images/movie47.jpeg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Action Hero</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.0</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-7.html" class="movie-card">
+                        <img src="../images/movie38.png" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Action Hero</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.0</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-7.html" class="movie-card">
+                        <img src="../images/movie48.jpeg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Action Hero</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.0</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-7.html" class="movie-card">
+                        <img src="../images/movie46.jpeg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Action Hero</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.0</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="movie-7.html" class="movie-card">
+                        <img src="../images/movie55.jpeg" alt="Movie">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Action Hero</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.0</span>
+                                <span>2023</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineStream</h3>
+                    <p>Your ultimate destination for movies and TV shows</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="../movies.html">Movies</a></li>
+                        <li><a href="../tvshows.html">TV Shows</a></li>
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CineStream. All rights reserved.</p>
+            </div>
+        </footer>
+
+
+        <script>
+            document.querySelector('[data-testid="watchlist-btn"]').addEventListener('click', () => {
+                alert('Added to Watch list')
+                console.log('add')
+            })
+
+            const buttons = document.querySelectorAll(".tab-btn");
+            const contents = document.querySelectorAll(".tab-content");
+
+            buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+
+                    // remove active from all buttons
+                    buttons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    // hide all content
+                    contents.forEach(c => c.classList.remove("active"));
+
+                    // show selected content
+                    const tab = btn.getAttribute("data-tab");
+                    document.getElementById(tab).classList.add("active");
+                });
+            });
+
+
+
+            const seasonBtns = document.querySelectorAll(".season-btn");
+            const seasonContents = document.querySelectorAll(".season-content");
+
+            seasonBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+
+                    seasonBtns.forEach(b => b.classList.remove("active"));
+                    seasonContents.forEach(c => c.classList.remove("active"));
+
+                    btn.classList.add("active");
+
+                    const id = btn.getAttribute("data-season");
+                    document.getElementById(id).classList.add("active");
+                });
+            });
+
+        </script>
+
+        <script src="../js/movies.js"></script>
+        <script src="../js/watchlist.js"></script>
+</body>
+
+</html>

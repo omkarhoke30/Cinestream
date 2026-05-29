@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStream - Watch Movies & TV Shows</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Manrope:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body::before {
+            filter: blur(120px);
+        }
+
+        .vertical-movies {
+            display: flex;
+            gap: 20px;
+            margin: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vert-main-card {
+            width: 80px;
+            height: 60vh;
+            transition: width 0.3s linear;
+            border: 2px solid rgba(255, 255, 255, 0.381);
+            border-radius: 20px;
+            position: relative;
+
+        }
+
+        .vert-main-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0 0 0 0;
+            z-index: -1;
+            border-radius: 20px;
+        }
+
+        .vert-main-card:hover,
+        .vert-main-card:active {
+            width: 35vw;
+
+
+        }
+
+        .vert-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 11, 0.95), rgba(0, 0, 0, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+        }
+
+        .vert-main-card:hover .vert-overlay {
+            opacity: 1;
+        }
+
+        .vert-main-card:hover .movie-title {
+            opacity: 1;
+            animation: overlay 1s ease;
+        }
+
+        .vert-main-card:hover .movie-meta {
+            opacity: 1;
+            animation: overlay 0.1s ease;
+        }
+
+
+        .section-header {
+            margin-bottom: 0;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin: auto;
+            max-width: 1200px;
+            background: #0b0b0b;
+            align-items: center;
+            justify-content: center;
+            justify-items: center;
+        }
+        @media (max-width:768px) {
+            .testimonials{
+                grid-template-columns: 1fr;
+            }
+            .testimonial-card{
+                width: 230px !important;
+            }
+        }
+
+        .testimonial-card {
+            background: #111;
+            border-radius: 20px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid #1e1e1e;
+            flex-shrink: 0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px cyan;
+
+        }
+
+        .testimonial-card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid cyan;
+
+        }
+
+        .testimonial-card h3 {
+            color: white;
+            margin-bottom: 10px;
+
+        }
+
+        .testimonial-card i {
+            color: gold;
+            font-size: 20px;
+
+        }
+
+        .testimonial-card p {
+            line-height: 1.5px;
+        }
+
+        .test-section {
+            position: relative;
+
+        }
+
+        /* .carousel::-webkit-scrollbar {
+            display: none;
+
+        } */
+
+        .test-title {
+            font-size: 1.75rem;
+            margin-left: 20px;
+        }
+       
+       
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-film"></i>
+                <span>CineStream</span>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search movies, shows..." class="search-input"
+                        data-testid="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+
+
+                <i class="fas fa-user-circle user-icon" data-testid="user-profile"></i>
+
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-testid="nav-home">Home</a></li>
+                <li><a href="movies.html" data-testid="nav-movies">Movies</a></li>
+                <li><a href="tvshows.html" data-testid="nav-tvshows">TV Shows</a></li>
+                <li><a href="about.html" data-testid="nav-about">About</a></li>
+                <li><a href="contact.html" data-testid="nav-contact">Contact</a></li>
+            </ul>
+
+        </div>
+        <div class="navbar2">
+            <input type="checkbox" id="check">
+            <label for="check">
+                <svg class="btn " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z" />
+                </svg>
+                <svg class="cancel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                    <path
+                        d="M504.6 148.5C515.9 134.9 514.1 114.7 500.5 103.4C486.9 92.1 466.7 93.9 455.4 107.5L320 270L184.6 107.5C173.3 93.9 153.1 92.1 139.5 103.4C125.9 114.7 124.1 134.9 135.4 148.5L278.3 320L135.4 491.5C124.1 505.1 125.9 525.3 139.5 536.6C153.1 547.9 173.3 546.1 184.6 532.5L320 370L455.4 532.5C466.7 546.1 486.9 547.9 500.5 536.6C514.1 525.3 515.9 505.1 504.6 491.5L361.7 320L504.6 148.5z" />
+                </svg>
+            </label>
+            <div class="sidebar">
+                <header>MY MENU</header>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+                    <li><a href="tvshows.html">TV Shows</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('images/backgrd.jpg');  " data-testid="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-testid="hero-title">Unlimited Entertainment</h1>
+            <p class="hero-subtitle" data-testid="hero-subtitle">Watch thousands of movies and TV shows. Stream
+                anywhere, anytime.</p>
+            <div class="hero-buttons">
+                <a href="movies.html" class="btn-primary" data-testid="hero-play-btn">
+                    <i class="fas fa-play"></i> Explore More
+                </a>
+                <a href="about.html">
+
+                    <button class="btn-secondary" data-testid="hero-info-btn">
+                        <i class="fas fa-info-circle"></i> More Info
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title" data-testid="trending-title">Trending This Week</h2>
+            <a href="movies.html" class="view-all" data-testid="trending-view-all">View All <i
+                    class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="main-section">
+
+            <button class="main-btn left" onclick="scrollRow('row20',-1)">❮</button>
+            <div class="carousel" id="row20">
+
+                <div class="main-card"
+                    style="background: url('images/movie30.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-30.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Guardians of the Galaxy</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie31.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-31.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Venom</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/your-name.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-75.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Your Name</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie32.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-32.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Dunkerk</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie33.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-33.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Batman vs Superman</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie34.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-34.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">John Wick 2</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie35.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-35.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Aquaman</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie36.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-36.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Black Phanther</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie37.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-37.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Thor</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie38.png'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-38.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Bumblebee</h3>
+                            <div class="movie-meta">
+                                <span>
+                                    <i class="fas fa-star"></i>
+
+                                    8.3
+                                </span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+            <button class="main-btn right" onclick="scrollRow('row20',1)">❯</button>
+        </div>
+    </section>
+
+    <!-- IMDB Movies -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title" data-testid="popular-title">Top IMDB Movies</h2>
+            <a href="movies.html" class="view-all" data-testid="popular-view-all">View All <i
+                    class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="main-section ">
+
+            <button class="main-btn left" onclick="scrollRow('row21',-1)">❮</button>
+            <div class="carousel" id="row21">
+
+                <div class="main-card-short"
+                    style="background: url('images/tv1.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-64.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Peaky Blinder</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/banner.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-42.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Jumanji</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/banner6.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-56.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Haunted Mansion</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/banner2.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-58.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Peaky Blinder</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/home1.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-31.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Venom</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/avatar.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-56.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Avatar</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/home3.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-47.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Spiderman</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/banner4.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-11.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Durandhar</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="main-card-short"
+                    style="background: url('images/tv3.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-63.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Mirzapur</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card-short"
+                    style="background: url('images/banner7.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-35.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Aquman</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+            <button class="main-btn right" onclick="scrollRow('row21',1)">❯</button>
+        </div>
+    </section>
+
+    <!-- Recommened for you -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title" data-testid="trending-title">Recommended For you</h2>
+            <a href="movies.html" class="view-all" data-testid="trending-view-all">View All <i
+                    class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="main-section">
+            <button class="main-btn left" onclick="scrollRow('row22',-1)">❮</button>
+            <div class="carousel" id="row22">
+
+                <div class="main-card"
+                    style="background: url('images/movie46.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-46.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Wolvrine</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie48.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-48.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">MOney Heist</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie47.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-47.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Spiderman</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="main-card"
+                    style="background: url('images/movie49.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-49.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Hawkeye</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie50.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-50.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Squid Game</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie51.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-51.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Falcon and the Winter Solider </h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie52.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-52.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">LOKI</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie53.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-53.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Agents of SHIELD</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie54.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-54.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Jungle Curise</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie55.jpeg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-55.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Flash</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie56.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-56.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Avatar</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie57.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-57.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Hunter Killer</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie58.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-58.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Dark Knight</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+            <button class="main-btn right" onclick="scrollRow('row22',1)">❯</button>
+        </div>
+    </section>
+
+    <!-- Upcoming Releases -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title" data-testid="trending-title">Upcoming Releases</h2>
+            <a href="movies.html" class="view-all" data-testid="trending-view-all">View All <i
+                    class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="main-section">
+            <button class="main-btn left" onclick="scrollRow('row23',-1)">❮</button>
+            <div class="carousel" id="row23">
+                <div class="main-card"
+                    style="background: url('images/movie65.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-65.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">G.O.A.T</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie66.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-66.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Kabir Singh</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie67.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-67.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Joker</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie58.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-58.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Dark Knight</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie59.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-59.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Triumphant True Story</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie60.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-60.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Predator Badlands</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie61.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-61.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">Neptune Frost</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie62.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-62.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">In the Grey</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie63.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-63.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Untold story</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="main-card"
+                    style="background: url('images/movie64.jpg'); background-position: center; background-size: cover;">
+                    <a href="movie-details/movie-64.html">
+                        <div class="movie-overlay">
+                            <h3 class="movie-title">The Shawshank Redemption</h3>
+                            <div class="movie-meta">
+                                <span><i class="fas fa-star"></i> 8.3</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+
+            </div>
+            <button class="main-btn right" onclick="scrollRow('row23',1)">❯</button>
+        </div>
+    </section>
+
+    <!-- testimonials -->
+    <section class="testimonials">
+        <div class="test-left">
+
+            <h2 class="test-title">What users Say about Us ?</h2>
+        </div>
+        <div class="test-right">
+
+            <div class="main-section" style="width: 65vw;">
+                <button class="main-btn left" onclick="scrollRow('row24',-1)">❮</button>
+                <div class="carousel" id="row24">
+                    <div class="testimonial-card">
+                        <img src="images/profile1.png" alt="">
+                        <h3>Ajay verma</h3>
+                        <span>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            8.5
+                        </span>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="images/profile2.jpg" alt="">
+                        <h3>Rahul Sharma</h3>
+                        <span>
+                            <i class="fas fa-star"></i>
+                           
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            8.3
+                        </span>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <img src="images/profile3.jpg" alt="">
+                        <h3>Sunita thakur</h3>
+                        <span>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            9.4
+                        </span>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="images/profile4.jpg" alt="">
+                        <h3>Akansha bhosle</h3>
+                        <span>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                          
+                            8.3
+                        </span>
+                    </div>
+
+                </div>
+
+                <button class="main-btn right" onclick="scrollRow('row24',1)">❯</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Featuers section  -->
+    <section class="featuers-section">
+        <center>
+            <h1>Why Choose Cinestream ?</h1>
+        </center>
+        <div class="features-grid" style="margin: 20px;">
+            <div class="feature-item" data-testid="feature-library">
+                <i class="fas fa-database"></i>
+                <h3> Fast Access</h3>
+                <p>Access to thousands of movies and TV shows across all genres</p>
+            </div>
+            <div class="feature-item" data-testid="feature-quality">
+                <i class="fas fa-hd-video"></i>
+                <h3> HD Streaming</h3>
+                <p>Stream in stunning 4K Ultra HD with immersive sound</p>
+            </div>
+            <div class="feature-item" data-testid="feature-devices">
+                <i class="fas fa-mobile-alt"></i>
+                <h3> Multi Device</h3>
+                <p>Watch on your TV, computer, tablet, or smartphone</p>
+            </div>
+            <div class="feature-item" data-testid="feature-offline">
+                <i class="fas fa-download"></i>
+                <h3>Offline Viewing</h3>
+                <p>Download your favorites to watch offline anytime</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- stats section -->
+    <section>
+        <div class="stats-section">
+            <div class="stat-item" data-testid="stat-movies">
+                <h2 class="stat-number">10K+</h2>
+                <p>Movies & Shows</p>
+            </div>
+            <div class="stat-item" data-testid="stat-users">
+                <h2 class="stat-number">5M+</h2>
+                <p>Active Users</p>
+            </div>
+            <div class="stat-item" data-testid="stat-countries">
+                <h2 class="stat-number">150+</h2>
+                <p>Countries</p>
+            </div>
+            <div class="stat-item" data-testid="stat-awards">
+                <h2 class="stat-number">50+</h2>
+                <p>Awards Won</p>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CineStream</h3>
+                <p>Your ultimate destination for movies and TV shows</p>
+                <div class="social-icons">
+                    <a href="#" data-testid="social-facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" data-testid="social-twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" data-testid="social-instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" data-testid="social-youtube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="movies.html">Movies</a></li>
+                    <li><a href="tvshows.html">TV Shows</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe for updates</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Your email" data-testid="newsletter-input">
+                    <button data-testid="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CineStream. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/movies.js"></script>
+</body>
+
+</html>
